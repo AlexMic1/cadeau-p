@@ -1174,7 +1174,15 @@ setTimeout(function q(){if(!busy&&!G.sleep&&!openM)say(quote());setTimeout(q,45e
 // ---------- mode test (#test) ----------
 // mode test : jamais sur la version en ligne (github.io)
 const TESTOK=!/github\.io$/.test(location.hostname);
-let tt=0;if(TESTOK)document.querySelector('.ttl').addEventListener('click',()=>{if(++tt===5&&!$('dbg'))testPanel();});
+let tt=0,ttT=0;
+document.querySelector('.ttl').addEventListener('click',()=>{const n=Date.now();if(n-ttT>700)tt=0;ttT=n;if(++tt<5)return;tt=0;if($('modal')||$('dbg'))return;
+ const m=document.createElement('div');m.className='modal';m.id='modal';
+ m.innerHTML=`<div class="box"><h3>Remettre à zéro ?</h3><p>Toute la partie sera effacée : jauges, tenues débloquées et record. Pauline revient dans son œuf.</p><button class="btn" id="rz" style="background:#c8323a;color:#fff">Tout effacer</button> <button class="btn" id="rk" style="background:#fff">Annuler</button>${TESTOK?'<p style="margin-top:10px"><button class="btn" id="rt" style="background:#fff">Mode test</button></p>':''}</div>`;
+ $('dev').appendChild(m);
+ $('rz').onclick=()=>{try{localStorage.removeItem(KEY);}catch(e){}location.reload();};
+ $('rk').onclick=()=>m.remove();
+ if(TESTOK)$('rt').onclick=()=>{m.remove();testPanel();};
+});
 if(TESTOK&&location.hash.includes('test'))testPanel();
 function testPanel(){
  const d=document.createElement('div');d.id='dbg';
