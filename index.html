@@ -972,11 +972,13 @@ function startMoto(){
  const circ=(x,y,r,f,lw=2.5)=>{cx.beginPath();cx.arc(x,y,r,0,7);cx.fillStyle=f;cx.fill();if(lw){cx.lineWidth=lw;cx.strokeStyle=O2;cx.stroke();}};
  const draw={
   tractor:(x,y,e)=>{rr(x-24,y-6,10,30,4,'#2b2b2b');rr(x+14,y-6,10,30,4,'#2b2b2b');rr(x-20,y-36,8,16,3,'#2b2b2b');rr(x+12,y-36,8,16,3,'#2b2b2b');rr(x-15,y-40,30,46,6,'#d9452b');rr(x-15,y+2,30,24,4,'#c23a22');rr(x-11,y+6,22,16,3,'#9fc7e0');circ(x+8,y-30,3,'#555',1.5);cx.font='800 11px Rubik, sans-serif';cx.textAlign='center';cx.fillStyle='#fff';cx.strokeStyle=O2;cx.lineWidth=3;if(Math.sin(t*2+e.ph)>.4){cx.strokeText('Pouêt',x,y-46);cx.fillText('Pouêt',x,y-46);}},
-  cow:(x,y,e)=>{const s=Math.sin(t*8+e.ph)*2;[[-12,-14],[12,-14],[-12,16],[12,16]].forEach(([a,b])=>rr(x+a-3,y+b-4+(a*b>0?s:-s),6,9,3,'#3a3a3a'));cx.beginPath();cx.ellipse(x,y,17,26,0,0,7);cx.fillStyle='#fff';cx.fill();cx.lineWidth=2.5;cx.strokeStyle=O2;cx.stroke();
-   cx.fillStyle='#2a2a2a';[[-6,-8,7,5],[7,6,6,8],[-5,14,5,4]].forEach(([a,b,w,h])=>{cx.beginPath();cx.ellipse(x+a,y+b,w,h,.4,0,7);cx.fill();});
-   cx.beginPath();cx.ellipse(x,y+27,10,8,0,0,7);cx.fillStyle='#f3b5b0';cx.fill();cx.stroke();circ(x-4,y+28,1.4,'#2a1a12',0);circ(x+4,y+28,1.4,'#2a1a12',0);
-   cx.strokeStyle='#e8dcc0';cx.lineWidth=3;cx.beginPath();cx.moveTo(x-9,y+20);cx.lineTo(x-15,y+16);cx.moveTo(x+9,y+20);cx.lineTo(x+15,y+16);cx.stroke();
-   circ(x,y+38,4,'#e9c35a',1.5);cx.font='800 12px Rubik, sans-serif';cx.textAlign='center';cx.fillStyle='#fff';cx.strokeStyle=O2;cx.lineWidth=3;if(Math.sin(t*2.5+e.ph)>.4){cx.strokeText('Meuh !',x,y-32);cx.fillText('Meuh !',x,y-32);}},
+  cow:(x,y,e)=>{const s=Math.sin(t*8+e.ph)*1.5;const el=(X,Y,A,B,f,r=0,lw=2.5)=>{cx.beginPath();cx.ellipse(X,Y,A,B,r,0,7);cx.fillStyle=f;cx.fill();if(lw){cx.lineWidth=lw;cx.strokeStyle=O2;cx.stroke();}};
+   for(const a of[-11,11]){rr(x+a-4,y+10,8,18+(a>0?s:-s),2,'#fff');rr(x+a-4,y+24+(a>0?s:-s),8,5,1.5,'#3a3a3a');}
+   el(x,y+4,20,16,'#fff');cx.save();cx.beginPath();cx.ellipse(x,y+4,20,16,0,0,7);cx.clip();el(x-12,y+10,7,7,'#2a2a2a',0,0);el(x+13,y,6,6,'#2a2a2a',0,0);cx.restore();el(x,y+16,7,4,'#f3a0b0',0,1.6);
+   for(const sd of[-1,1]){cx.strokeStyle=O2;cx.lineWidth=5;cx.beginPath();cx.moveTo(x+sd*7,y-26);cx.quadraticCurveTo(x+sd*17,y-30,x+sd*15,y-38);cx.stroke();cx.strokeStyle='#f1e4c4';cx.lineWidth=2.6;cx.stroke();el(x+sd*18,y-20,7,3.5,'#fff',sd*-.4);}
+   el(x,y-16,13,14,'#fff');cx.save();cx.beginPath();cx.ellipse(x,y-16,13,14,0,0,7);cx.clip();el(x+8,y-24,7,6,'#2a2a2a',0,0);cx.restore();
+   circ(x-5,y-19,2.4,O2,0);circ(x+5,y-19,2.4,O2,0);el(x,y-7,10,7,'#f3b5b0',0,2);circ(x-3.5,y-7,1.4,'#b5606a',0);circ(x+3.5,y-7,1.4,'#b5606a',0);circ(x,y+1,3.4,'#e9c35a',1.5);
+   cx.font='800 12px Rubik, sans-serif';cx.textAlign='center';cx.fillStyle='#fff';cx.strokeStyle=O2;cx.lineWidth=3;if(Math.sin(t*2.5+e.ph)>.4){cx.strokeText('Meuh !',x,y-44);cx.fillText('Meuh !',x,y-44);}},
   radar:(x,y,e)=>{rr(x-4,y-4,8,30,2,'#8a949c');rr(x-18,y-30,36,28,5,'#e8eaed');rr(x-12,y-24,14,16,3,'#2a2f3a');circ(x+9,y-16,4,Math.sin(t*10+e.ph)>0?'#ff3b3b':'#7a1a1a',1.5);cx.font='800 9px Rubik, sans-serif';cx.textAlign='center';cx.fillStyle='#2a1a12';cx.fillText('FLASH',x,y+36);},
   marmot:(x,y,e)=>{const p=Math.max(0,Math.sin(t*3+e.ph));cx.beginPath();cx.ellipse(x,y+14,22,9,0,0,7);cx.fillStyle='#6b5338';cx.fill();cx.lineWidth=2.5;cx.strokeStyle=O2;cx.stroke();
    const hy=y+6-p*16;cx.beginPath();cx.ellipse(x,hy,12,15,0,0,7);cx.fillStyle='#a77b4f';cx.fill();cx.stroke();cx.beginPath();cx.ellipse(x,hy+5,7,6,0,0,7);cx.fillStyle='#e3c9a0';cx.fill();
